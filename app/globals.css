@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-primary: var(--theme-primary);
+  --color-secondary: var(--theme-secondary);
+  --color-accent: var(--theme-accent);
+  --color-background: var(--theme-background);
+  --color-text: var(--theme-text);
+  --color-text-on-bg: var(--theme-text-on-bg);
+  --color-muted: var(--theme-muted);
+  
+  --font-heading: var(--theme-font-heading), serif;
+  --font-body: var(--theme-font-body), sans-serif;
+  --font-accent: var(--theme-font-accent), cursive;
+}
+
+:root {
+  --theme-primary: #071A35;
+  --theme-secondary: #0D2B52;
+  --theme-accent: #D4AF37;
+  --theme-background: #FFFFFF;
+  --theme-text: #FFFFFF;
+  --theme-text-on-bg: #111111;
+  --theme-muted: #C8D0DD;
+  
+  --theme-font-heading: var(--font-cormorant);
+  --theme-font-body: var(--font-inter);
+  --theme-font-accent: var(--font-greatvibes);
+}
+
+@layer base {
+  body {
+    background-color: var(--theme-primary);
+    color: var(--theme-text);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 500;
+    letter-spacing: 0.025em;
+  }
+
+  /* Custom scrollbar — accent thumb, theme-aware. Firefox. */
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--theme-accent) 70%, transparent)
+      var(--theme-primary);
+  }
+
+  /* Custom scrollbar — WebKit (Chrome/Edge/Safari). */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--theme-primary);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in srgb, var(--theme-accent) 70%, transparent);
+    border-radius: 9999px;
+    border: 2px solid var(--theme-primary);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--theme-accent);
+  }
+  ::-webkit-scrollbar-corner {
+    background: var(--theme-primary);
+  }
+}
+
+/* Thinner scrollbar for inner panels (theme switcher, modals, etc). */
+@utility scroll-thin {
+  scrollbar-width: thin;
+  &::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  &::-webkit-scrollbar-thumb {
+    border-width: 1px;
+  }
+}
+
+@utility text-glow {
+  text-shadow: 0 0 15px color-mix(in srgb, var(--theme-accent) 40%, transparent);
+}
+
+@utility glass-card {
+  background-color: color-mix(in srgb, var(--theme-text) 5%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--theme-text) 10%, transparent);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
+
+@utility glass-card-accent {
+  background-color: color-mix(in srgb, var(--theme-primary) 40%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid color-mix(in srgb, var(--theme-accent) 20%, transparent);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+}
