@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "PowerShell(node -e \"const d=\\(a,b\\)=>{const r=h=>{const n=parseInt\\(h.slice\\(1\\),16\\);return[\\(n>>16\\)&255,\\(n>>8\\)&255,n&255]};const[r1,g1,b1]=r\\(a\\),[r2,g2,b2]=r\\(b\\);return Math.hypot\\(r1-r2,g1-g2,b1-b2\\)};const dist=\\(p1,a1,p2,a2\\)=>d\\(p1,p2\\)+d\\(a1,a2\\);console.log\\('old navy twin dist =', dist\\('#071A35','#D4AF37','#081B3A','#D4AF37'\\).toFixed\\(1\\),'\\(threshold 30 -> FAILS, caught\\)'\\);console.log\\('navy vs black dist  =', dist\\('#071A35','#D4AF37','#111111','#D4AF37'\\).toFixed\\(1\\),'\\(threshold 30 -> passes, kept\\)'\\);\")"
+      "PowerShell(node -e \"const d=\\(a,b\\)=>{const r=h=>{const n=parseInt\\(h.slice\\(1\\),16\\);return[\\(n>>16\\)&255,\\(n>>8\\)&255,n&255]};const[r1,g1,b1]=r\\(a\\),[r2,g2,b2]=r\\(b\\);return Math.hypot\\(r1-r2,g1-g2,b1-b2\\)};const dist=\\(p1,a1,p2,a2\\)=>d\\(p1,p2\\)+d\\(a1,a2\\);console.log\\('old navy twin dist =', dist\\('#071A35','#D4AF37','#081B3A','#D4AF37'\\).toFixed\\(1\\),'\\(threshold 30 -> FAILS, caught\\)'\\);console.log\\('navy vs black dist  =', dist\\('#071A35','#D4AF37','#111111','#D4AF37'\\).toFixed\\(1\\),'\\(threshold 30 -> passes, kept\\)'\\);\")",
+      "PowerShell(npm run build 2>&1)"
     ]
   }
 }
