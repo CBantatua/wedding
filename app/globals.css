@@ -97,3 +97,38 @@
   border: 1px solid color-mix(in srgb, var(--theme-accent) 20%, transparent);
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
 }
+
+/* ───────────────────── Envelope intro (EnvelopeIntro) ─────────────────────
+ * Idle ambient motion only. Interactions (tilt/hover) use Framer Motion and
+ * the click-to-open cinematic uses GSAP — see components/effects/EnvelopeIntro.
+ * All gated to no-preference so reduced-motion users never see motion.        */
+@media (prefers-reduced-motion: no-preference) {
+  /* gentle vertical float + sub-degree rotation */
+  @keyframes intro-float {
+    0%, 100% { transform: translateY(0) rotate(-0.7deg); }
+    50%      { transform: translateY(-3px) rotate(0.7deg); }
+  }
+  /* light reflection sweeping across the gold foil */
+  @keyframes intro-sweep {
+    0%       { transform: translateX(-190%) skewX(-16deg); }
+    55%, 100%{ transform: translateX(230%) skewX(-16deg); }
+  }
+  /* soft warm glow breathing under the wax seal */
+  @keyframes intro-seal-glow {
+    0%, 100% { box-shadow: 0 6px 16px rgba(0,0,0,0.40),
+                           0 0 0 0 color-mix(in srgb, var(--theme-accent) 0%, transparent); }
+    50%      { box-shadow: 0 6px 16px rgba(0,0,0,0.40),
+                           0 0 22px 5px color-mix(in srgb, var(--theme-accent) 50%, transparent); }
+  }
+  /* floating ambient dust motes */
+  @keyframes intro-dust {
+    0%   { transform: translate3d(0, 0, 0); opacity: 0; }
+    12%  { opacity: var(--dust-op, 0.5); }
+    88%  { opacity: var(--dust-op, 0.5); }
+    100% { transform: translate3d(var(--dust-x, 6px), -46px, 0); opacity: 0; }
+  }
+
+  .intro-float       { animation: intro-float 6s ease-in-out infinite; }
+  .intro-foil-sweep  { animation: intro-sweep 5.5s ease-in-out infinite; }
+  .intro-seal-idle   { animation: intro-seal-glow 2.4s ease-in-out infinite; }
+}
